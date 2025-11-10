@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Manipulation and jQuery Example</title>
+
+  <!-- Include jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f0f0;
+    }
+
+    #myImage {
+      width: 200px;
+      height: 200px;
+      margin-top: 20px;
+    }
+
+    .highlight {
+      color: red;
+      font-weight: bold;
+    }
+
+    #info {
+      margin-top: 20px;
+      font-size: 1.2rem;
+    }
+
+    #dynamicContent {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    .input-section {
+      margin-top: 20px;
+    }
+
+    .dynamic-section {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>DOM Manipulation & jQuery Example</h1>
+
+  <!-- DOM Manipulation Section -->
+  <button id="changeTextButton">Change Text</button>
+  <p id="textElement">This is a sample text.</p>
+  
+  <button id="changeColorButton">Change Color</button>
+  <div id="colorBox" style="width: 100px; height: 100px; background-color: blue; margin-top: 20px;"></div>
+
+  <div class="dynamic-section">
+    <button id="changeImageButton">Change Image</button>
+    <img id="myImage" src="https://via.placeholder.com/200" alt="Placeholder Image">
+  </div>
+
+  <!-- Adding Text Node -->
+  <div id="dynamicContent">
+    <button id="addTextButton">Add Text</button>
+  </div>
+
+  <!-- Deleting Node -->
+  <div id="info">
+    <button id="deleteButton">Delete Text</button>
+    <p id="textToDelete">This text can be deleted.</p>
+  </div>
+
+  <!-- jQuery Section -->
+  <div class="input-section">
+    <h2>jQuery Operations</h2>
+    <form id="userForm">
+      <input type="text" id="name" placeholder="Enter Name" />
+      <button type="button" id="submitForm">Submit</button>
+    </form>
+  </div>
+
+  <div class="dynamic-section">
+    <button id="setBackgroundButton">Set Background Image</button>
+  </div>
+
+  <div id="buttonTextChange" class="dynamic-section">
+    <button id="changeButtonText">Change Button Text</button>
+  </div>
+
+  <script>
+    // JavaScript DOM Manipulation
+
+    // Change text inside a paragraph using innerHTML
+    document.getElementById("changeTextButton").onclick = function() {
+      document.getElementById("textElement").innerHTML = "The text has been changed!";
+    }
+
+    // Change color of the div using DOM manipulation
+    document.getElementById("changeColorButton").onclick = function() {
+      document.getElementById("colorBox").style.backgroundColor = "green";
+    }
+
+    // Change image source using DOM manipulation
+    document.getElementById("changeImageButton").onclick = function() {
+      document.getElementById("myImage").src = "https://via.placeholder.com/200/FF5733";
+    }
+
+    // Add a text node dynamically using DOM
+    document.getElementById("addTextButton").onclick = function() {
+      var parentDiv = document.getElementById("dynamicContent");
+      var newText = document.createTextNode("This is the dynamically added text!");
+      parentDiv.appendChild(newText);
+    }
+
+    // Delete a node using DOM manipulation
+    document.getElementById("deleteButton").onclick = function() {
+      var elementToDelete = document.getElementById("textToDelete");
+      elementToDelete.parentNode.removeChild(elementToDelete);
+    }
+
+    // jQuery Operations
+
+    // Change button text using jQuery
+    $('#changeButtonText').click(function() {
+      $(this).text('Button Text Changed');
+    });
+
+    // Set background image using jQuery CSS
+    $('#setBackgroundButton').click(function() {
+      $('body').css('background-image', 'url("https://via.placeholder.com/1920x1080")');
+    });
+
+    // Access form data using jQuery
+    $('#submitForm').click(function() {
+      var name = $('#name').val();
+      alert('You entered: ' + name);
+    });
+
+    // Add attribute using jQuery
+    $('#submitForm').click(function() {
+      $('#name').attr('placeholder', 'Name updated using jQuery!');
+    });
+  </script>
+
+</body>
+</html>
